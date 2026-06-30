@@ -1,0 +1,24 @@
+{
+  "displayName": "Require Compliant Device for Corporate Apps",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": ["All"],
+      "excludeGroups": ["<BreakGlassAccountGroupId>"]
+    },
+    "applications": {
+      "includeApplications": [
+        "Office365",
+        "<CorporateAppId>"
+      ]
+    },
+    "platforms": {
+      "includePlatforms": ["windows", "macOS", "iOS", "android"]
+    },
+    "clientAppTypes": ["browser", "mobileAppsAndDesktopClients"]
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": ["compliantDevice", "domainJoinedDevice"]
+  }
+}
